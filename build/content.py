@@ -169,7 +169,7 @@ def story(L):
                                              'RS-232 (MAX232), 19200 8N1, to a PC or a terminal')],
            ['DB9 JOY 1 / JOY 2', T('due joystick tipo Sega Master System (su, giù, sinistra, destra, 2 pulsanti)',
                                    'two Sega Master System type joysticks (up, down, left, right, 2 buttons)')],
-           [T('Tastiera DIN5', 'DIN5 keyboard'), T('tastiera DIN5 con layout US', 'DIN5 keyboard, US layout')],
+           [T('Tastiera (JP51A, JP51B)', 'Keyboard (JP51A, JP51B)'), T('pettini per una presa DIN5 di una tastiera AT con layout US', 'headers for a DIN5 socket of an AT keyboard, US layout')],
            [T('Modulo SD', 'SD module'), T('pettine per un modulo con scheda SD', 'header for an SD card module')],
            [T('Zoccolo ZIF', 'ZIF socket'), T('EEPROM 28C256 del firmware: si cambia senza attrezzi',
                                               '28C256 firmware EEPROM: it can be changed without tools')],
@@ -201,10 +201,10 @@ def story(L):
     add(H1('III', T('Schema elettrico', 'Schematics')))
     add(P(T(
         "Lo schema completo è <b>miniVIC_C6502_v41.pdf</b>, nella cartella <i>schematics</i> del repository "
-        "miniVIC_65c02 (https://github.com/Boogs77/miniVIC_65c02). Le pagine seguenti lo riportano per intero, "
+        "miniVIC_65c02 (https://github.com/Boogs77/miniVIC_65c02), insieme ai file Gerber del circuito stampato (cartella <i>gerber</i>). Le pagine seguenti lo riportano per intero, "
         "una pagina dello schema per pagina del manuale, ruotate per leggerle in orizzontale.",
         "The full schematic is <b>miniVIC_C6502_v41.pdf</b>, in the <i>schematics</i> folder of the miniVIC_65c02 "
-        "repository (https://github.com/Boogs77/miniVIC_65c02). The following pages show all of it, one schematic "
+        "repository (https://github.com/Boogs77/miniVIC_65c02), together with the Gerber files of the PCB (<i>gerber</i> folder). The following pages show all of it, one schematic "
         "page per manual page, rotated to be read in landscape.")))
     import pymupdf
     n = pymupdf.open(SCHEMATIC).page_count
@@ -383,18 +383,22 @@ def story(L):
 
     add(H3(T('Tastiera DIN5 ($D180)', 'DIN5 keyboard ($D180)')))
     add(P(T(
-        "La tastiera si collega al connettore <b>DIN a 5 poli</b> (tastiere AT; una tastiera PS/2 va bene con un "
+        "La tastiera si collega ai pettini <b>JP51A</b> e <b>JP51B</b>, che vanno a una presa <b>DIN a 5 poli</b> (tastiere AT; una tastiera PS/2 va bene con un "
         "adattatore passivo). Due 74HCT595 raccolgono i bit seriali della tastiera: ogni codice di scansione completo arriva "
         "sulla porta A (<b>$D181</b>) e la linea <b>CA1</b> segnala che è pronto (bit 1 di IFR, <b>$D18D</b>). "
         "Il BIOS legge la tastiera per polling, senza interruzioni, la decodifica e mette i caratteri in un "
         "buffer circolare di 128 byte a <b>$0380-$03FF</b>. Il VIA tiene solo l'ultimo byte: se un programma non "
         "legge per molto tempo, i tasti si perdono.",
-        "The keyboard plugs into the <b>5-pin DIN</b> connector (AT keyboards; a PS/2 keyboard works through a "
+        "The keyboard is wired to the <b>JP51A</b> and <b>JP51B</b> headers, which go to a <b>5-pin DIN</b> socket (AT keyboards; a PS/2 keyboard works through a "
         "passive adapter). Two 74HCT595 collect the serial bits of the keyboard: every complete scancode arrives on port A "
         "(<b>$D181</b>) and the <b>CA1</b> line says it is ready (bit 1 of IFR, <b>$D18D</b>). The BIOS reads "
         "the keyboard by polling, without interrupts, decodes it and puts the characters into a 128-byte ring "
         "buffer at <b>$0380-$03FF</b>. The VIA keeps only the last byte: if a program does not read for a long "
         "time, keys are lost.")))
+    kb = [[T('PETTINE', 'HEADER'), T('SEGNALE', 'SIGNAL'), T('PIN DIN5 (TASTIERA AT)', 'DIN5 PIN (AT KEYBOARD)')],
+          ['JP51A-1', '+5 V', '5'], ['JP51A-2', 'GND', '4'], ['JP51A-3', T('non collegato', 'not connected'), '-'],
+          ['JP51B-1', T('non collegato', 'not connected'), '-'], ['JP51B-2', 'KB_DATA', '2'], ['JP51B-3', 'KB_CLK', '1']]
+    add(TBL(kb, [0.25, 0.35, 0.40], center_cols=(0, 2), font=7.6))
 
     add(H3(T('Joystick ($D580)', 'Joysticks ($D580)')))
     joy = [[T('BIT', 'BIT'), T('SEGNALE', 'SIGNAL'), T('VALORE', 'VALUE')],
@@ -414,11 +418,11 @@ def story(L):
         "I due connettori DB9 seguono lo standard Sega Master System: un joystick o un pad Master System "
         "(o un joystick Atari a un pulsante) si collega senza adattatori. Ogni contatto chiude verso massa; "
         "le resistenze di pull-up da 4,7 kOhm sono sulla scheda (R83-R88 per JOY1, R89-R822 per JOY2). "
-        "Il +5 V non è portato al connettore.",
+        "Il +5 V non è portato al connettore. Il piazzamento di R87 sul circuito stampato non è in linea con le altre resistenze: è montata così com'è e la scheda funziona.",
         "The two DB9 connectors follow the Sega Master System standard: a Master System joystick or pad "
         "(or a one-button Atari joystick) plugs in without adapters. Every contact closes to ground; the "
         "4.7 kOhm pull-up resistors are on the board (R83-R88 for JOY1, R89-R822 for JOY2). +5 V is not "
-        "brought to the connector.")))
+        "brought to the connector. The placement of R87 on the PCB is not in line with the other resistors: it is mounted as it is and the board works.")))
     db9 = [[T('PIN', 'PIN'), T('SEGNALE', 'SIGNAL'), T('JOY1 (GIOC. 1)', 'JOY1 (PLAYER 1)'),
             T('JOY2 (GIOC. 2)', 'JOY2 (PLAYER 2)'), T('PIN SCHEMA', 'SCHEMATIC PIN')],
            ['1', T('su', 'up'), '$D581 bit 0 (PA0)', '$D580 bit 0 (PB0)', '5'],

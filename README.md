@@ -64,7 +64,7 @@ node build/shots.mjs                     # new BIOS screenshots into build/img/s
 
 ## Related projects
 
-- [miniVIC_65c02](https://github.com/Boogs77/miniVIC_65c02): hardware
+- [miniVIC_65c02](https://github.com/Boogs77/miniVIC_65c02): hardware (schematic, Gerber files, BOM)
 - [miniVIC_bios](https://github.com/Boogs77/miniVIC_bios): BIOS
 - [miniVIC_apps](https://github.com/Boogs77/miniVIC_apps): applications
 - [miniVIC_games](https://github.com/Boogs77/miniVIC_games): games
