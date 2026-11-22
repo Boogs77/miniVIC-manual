@@ -72,3 +72,9 @@ node build/shots.mjs                     # new BIOS screenshots into build/img/s
 - [BO6502-miniVIC-emulator](https://github.com/Boogs77/BO6502-miniVIC-emulator): browser emulator
 - [bo6502-SDbuilder](https://github.com/Boogs77/bo6502-SDbuilder): SD card builder
 - [BO6502-manual](https://github.com/Boogs77/BO6502-manual): the manual of the modular BO6502, same series
+
+---
+
+## License
+
+The text and the images of this repository are released under the [Creative Commons Attribution 4.0 International License](LICENSE) (CC BY 4.0). Copyright (c) 2026 Boogs77. You may share and adapt them, also commercially, as long as you credit the author and link to this repository.
