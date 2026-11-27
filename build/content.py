@@ -459,15 +459,17 @@ def story(L):
         "Ogni AY-3-8910 ha tre voci a onda quadra (A, B, C), un generatore di rumore e un inviluppo; le tre "
         "voci di ogni chip sono mescolate su un'uscita RCA. Il clock è quello della CPU, 1 MHz. Per scrivere "
         "un registro: numero del registro nell'indirizzo <i>latch</i>, poi il valore nell'indirizzo <i>dati</i>. "
-        "A0 sceglie latch (0) o dati (1), A2 il chip destro (0) o sinistro (1).",
+        "Per rileggerlo: numero del registro nel <i>latch</i>, poi lettura dall'indirizzo <i>lettura</i> (+2). "
+        "A0 e A1 scelgono l'operazione, A2 il chip destro (0) o sinistro (1).",
         "Each AY-3-8910 has three square-wave voices (A, B, C), a noise generator and an envelope; the three "
         "voices of each chip are mixed on one RCA output. The clock is the CPU clock, 1 MHz. To write a register: "
-        "the register number to the <i>latch</i> address, then the value to the <i>data</i> address. A0 selects "
-        "latch (0) or data (1), A2 the right (0) or left (1) chip.")))
-    ay = [[T('CANALE', 'CHANNEL'), 'LATCH', T('DATI', 'DATA'), T('DECIMALE', 'DECIMAL')],
-          [T('destro', 'right'), '$D380', '$D381', '54144 / 54145'],
-          [T('sinistro', 'left'), '$D384', '$D385', '54148 / 54149']]
-    add(TBL(ay, [0.25, 0.25, 0.25, 0.25], center_cols=(1, 2, 3)))
+        "the register number to the <i>latch</i> address, then the value to the <i>data</i> address. To read it "
+        "back: the register number to the <i>latch</i>, then read the <i>read</i> address (+2). A0 and A1 select the "
+        "operation, A2 the right (0) or left (1) chip.")))
+    ay = [[T('CANALE', 'CHANNEL'), 'LATCH', T('DATI', 'DATA'), T('LETTURA', 'READ'), T('DECIMALE', 'DECIMAL')],
+          [T('destro', 'right'), '$D380', '$D381', '$D382', '54144 / 54145 / 54146'],
+          [T('sinistro', 'left'), '$D384', '$D385', '$D386', '54148 / 54149 / 54150']]
+    add(TBL(ay, [0.16, 0.16, 0.16, 0.16, 0.36], center_cols=(1, 2, 3, 4)))
     ayr = [[T('REG.', 'REG.'), T('FUNZIONE', 'FUNCTION'), T('REG.', 'REG.'), T('FUNZIONE', 'FUNCTION')],
            ['R0 / R1', T('periodo voce A: fine (8 bit) / grosso (4 bit)', 'voice A period: fine (8 bits) / coarse (4 bits)'),
             'R8', T('volume A (0-15; bit 4 = usa l\'inviluppo)', 'volume A (0-15; bit 4 = use the envelope)')],
